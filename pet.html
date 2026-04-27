@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pets Game — Your Love Playground 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --hot-pink: #FF2D78;
+    --blush: #FFB6C1;
+    --rose: #FF6B9D;
+    --cream: #FFF5F7;
+    --deep-rose: #C2185B;
+    --soft-pink: #FCE4EC;
+    --lavender-pink: #F8BBD0;
+    --gold: #FFD700;
+    --dark: #1a0a10;
+    --text: #3d1a26;
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+font-family: ‘DM Sans’, sans-serif;
+background: var(–cream);
+color: var(–text);
+overflow-x: hidden;
+}
+
+/* NAV */
+.nav {
+position: fixed;
+top: 0; left: 0; right: 0;
+z-index: 100;
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 16px 40px;
+background: rgba(255,245,247,0.92);
+backdrop-filter: blur(12px);
+border-bottom: 1px solid var(–lavender-pink);
+}
+
+.nav-logo {
+font-family: ‘Dancing Script’, cursive;
+font-size: 26px;
+color: var(–hot-pink);
+}
+
+.nav-dots {
+display: flex;
+gap: 8px;
+align-items: center;
+}
+
+.nav-dot {
+width: 10px; height: 10px;
+border-radius: 50%;
+background: var(–blush);
+cursor: pointer;
+transition: all 0.3s;
+border: none;
+}
+
+.nav-dot.active {
+background: var(–hot-pink);
+transform: scale(1.4);
+}
+
+.page-counter {
+font-size: 13px;
+color: var(–rose);
+font-weight: 600;
+letter-spacing: 1px;
+}
+
+/* SLIDES */
+.slides-container {
+position: relative;
+}
+
+.slide {
+min-height: 100vh;
+display: none;
+padding: 100px 60px 60px;
+position: relative;
+overflow: hidden;
+animation: fadeSlide 0.5s ease;
+}
+
+.slide.active { display: flex; flex-direction: column; justify-content: center; }
+
+@keyframes fadeSlide {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+/* BG DECORATIONS */
+.bg-hearts {
+position: absolute;
+inset: 0;
+pointer-events: none;
+overflow: hidden;
+z-index: 0;
+}
+
+.bg-heart {
+position: absolute;
+font-size: 120px;
+opacity: 0.04;
+animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+0%, 100% { transform: translateY(0) rotate(0deg); }
+50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+.content { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; width: 100%; }
+
+/* SLIDE 1 — COVER */
+.slide-1 {
+background: linear-gradient(135deg, #ff2d78 0%, #ff6b9d 40%, #ffb6c1 80%, #fce4ec 100%);
+align-items: center;
+text-align: center;
+}
+
+.slide-1 .content { max-width: 700px; }
+
+.cover-badge {
+display: inline-block;
+background: rgba(255,255,255,0.25);
+border: 1px solid rgba(255,255,255,0.5);
+color: white;
+padding: 6px 20px;
+border-radius: 50px;
+font-size: 13px;
+font-weight: 600;
+letter-spacing: 2px;
+text-transform: uppercase;
+margin-bottom: 24px;
+}
+
+.cover-title {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(52px, 8vw, 88px);
+font-weight: 900;
+color: white;
+line-height: 1.05;
+margin-bottom: 20px;
+text-shadow: 0 4px 30px rgba(0,0,0,0.15);
+}
+
+.cover-sub {
+font-size: 20px;
+color: rgba(255,255,255,0.88);
+margin-bottom: 48px;
+line-height: 1.6;
+font-weight: 300;
+}
+
+.cover-hearts-row {
+font-size: 40px;
+letter-spacing: 16px;
+animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+0%, 100% { transform: scale(1); }
+50% { transform: scale(1.1); }
+}
+
+.floating-cards {
+position: absolute;
+bottom: -20px;
+left: 50%;
+transform: translateX(-50%);
+display: flex;
+gap: 16px;
+}
+
+.mini-card {
+background: rgba(255,255,255,0.3);
+backdrop-filter: blur(10px);
+border: 1px solid rgba(255,255,255,0.5);
+border-radius: 16px;
+padding: 12px 20px;
+color: white;
+font-size: 13px;
+font-weight: 600;
+white-space: nowrap;
+}
+
+/* SLIDE HEADERS */
+.slide-number {
+font-family: ‘Dancing Script’, cursive;
+font-size: 18px;
+color: var(–rose);
+margin-bottom: 8px;
+}
+
+.slide-title {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(36px, 5vw, 56px);
+font-weight: 900;
+color: var(–dark);
+line-height: 1.1;
+margin-bottom: 12px;
+}
+
+.slide-title span {
+color: var(–hot-pink);
+}
+
+.slide-subtitle {
+font-size: 17px;
+color: #7a3a50;
+margin-bottom: 48px;
+font-weight: 300;
+line-height: 1.6;
+}
+
+/* CARDS */
+.card {
+background: white;
+border-radius: 24px;
+padding: 28px 32px;
+box-shadow: 0 4px 30px rgba(255,45,120,0.08);
+border: 1px solid var(–lavender-pink);
+transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+transform: translateY(-4px);
+box-shadow: 0 12px 40px rgba(255,45,120,0.15);
+}
+
+.card-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+gap: 20px;
+}
+
+.card-icon {
+font-size: 36px;
+margin-bottom: 14px;
+display: block;
+}
+
+.card-title {
+font-family: ‘Playfair Display’, serif;
+font-size: 20px;
+font-weight: 700;
+color: var(–dark);
+margin-bottom: 8px;
+}
+
+.card-text {
+font-size: 15px;
+color: #7a3a50;
+line-height: 1.7;
+}
+
+/* FLOW STEPS */
+.flow-steps {
+display: flex;
+flex-direction: column;
+gap: 0;
+}
+
+.flow-step {
+display: flex;
+gap: 24px;
+align-items: flex-start;
+position: relative;
+}
+
+.flow-step:not(:last-child)::after {
+content: ‘’;
+position: absolute;
+left: 27px;
+top: 56px;
+width: 2px;
+height: calc(100% - 20px);
+background: linear-gradient(to bottom, var(–hot-pink), var(–blush));
+}
+
+.step-num {
+width: 54px;
+height: 54px;
+border-radius: 50%;
+background: linear-gradient(135deg, var(–hot-pink), var(–rose));
+color: white;
+font-size: 20px;
+font-weight: 700;
+display: flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+box-shadow: 0 4px 15px rgba(255,45,120,0.35);
+font-family: ‘Playfair Display’, serif;
+}
+
+.step-body {
+background: white;
+border-radius: 20px;
+padding: 20px 24px;
+flex: 1;
+border: 1px solid var(–lavender-pink);
+margin-bottom: 16px;
+}
+
+.step-title {
+font-weight: 700;
+font-size: 17px;
+color: var(–dark);
+margin-bottom: 6px;
+}
+
+.step-desc {
+font-size: 14px;
+color: #7a3a50;
+line-height: 1.6;
+}
+
+.step-emoji {
+float: right;
+font-size: 28px;
+margin-left: 12px;
+}
+
+/* PINK HIGHLIGHT BOX */
+.highlight-box {
+background: linear-gradient(135deg, var(–hot-pink), var(–deep-rose));
+border-radius: 24px;
+padding: 32px 36px;
+color: white;
+margin-bottom: 24px;
+}
+
+.highlight-box h3 {
+font-family: ‘Playfair Display’, serif;
+font-size: 26px;
+margin-bottom: 10px;
+}
+
+.highlight-box p {
+font-size: 16px;
+opacity: 0.9;
+line-height: 1.7;
+}
+
+/* CURRENCY VISUAL */
+.currency-row {
+display: grid;
+grid-template-columns: 1fr 80px 1fr;
+gap: 20px;
+align-items: center;
+margin-bottom: 24px;
+}
+
+.currency-card {
+background: white;
+border-radius: 24px;
+padding: 28px;
+text-align: center;
+border: 2px solid var(–lavender-pink);
+box-shadow: 0 4px 20px rgba(255,45,120,0.08);
+}
+
+.currency-card.premium {
+border-color: var(–gold);
+background: linear-gradient(135deg, #fff9e6, #fff5f7);
+box-shadow: 0 4px 20px rgba(255,215,0,0.2);
+}
+
+.currency-icon {
+font-size: 48px;
+margin-bottom: 12px;
+display: block;
+}
+
+.currency-name {
+font-family: ‘Playfair Display’, serif;
+font-size: 20px;
+font-weight: 700;
+color: var(–dark);
+margin-bottom: 6px;
+}
+
+.currency-desc {
+font-size: 13px;
+color: #7a3a50;
+line-height: 1.6;
+}
+
+.vs-badge {
+background: linear-gradient(135deg, var(–hot-pink), var(–deep-rose));
+color: white;
+border-radius: 50%;
+width: 60px;
+height: 60px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-weight: 700;
+font-size: 16px;
+margin: 0 auto;
+box-shadow: 0 4px 15px rgba(255,45,120,0.3);
+}
+
+/* EARN METHODS */
+.earn-list {
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+
+.earn-item {
+display: flex;
+align-items: center;
+gap: 16px;
+background: white;
+border-radius: 16px;
+padding: 16px 20px;
+border: 1px solid var(–lavender-pink);
+}
+
+.earn-icon-wrap {
+width: 48px;
+height: 48px;
+border-radius: 14px;
+background: var(–soft-pink);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 22px;
+flex-shrink: 0;
+}
+
+.earn-text strong {
+display: block;
+font-size: 15px;
+color: var(–dark);
+margin-bottom: 2px;
+}
+
+.earn-text span {
+font-size: 13px;
+color: #7a3a50;
+}
+
+/* ARCHETYPES */
+.archetype-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 20px;
+}
+
+.archetype-card {
+border-radius: 24px;
+padding: 28px 24px;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+
+.archetype-card.collector { background: linear-gradient(135deg, #fce4ec, #f8bbd0); border: 2px solid #f48fb1; }
+.archetype-card.competitor { background: linear-gradient(135deg, #ff2d78, #c2185b); color: white; }
+.archetype-card.casual { background: linear-gradient(135deg, #fff5f7, #fce4ec); border: 2px solid var(–blush); }
+
+.archetype-emoji { font-size: 48px; margin-bottom: 16px; display: block; }
+.archetype-name { font-family: ‘Playfair Display’, serif; font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+.archetype-desc { font-size: 13px; line-height: 1.7; opacity: 0.85; }
+
+/* FEATURES TABLE */
+.feature-list {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 16px;
+}
+
+.feature-item {
+display: flex;
+gap: 14px;
+align-items: flex-start;
+background: white;
+border-radius: 18px;
+padding: 18px 20px;
+border: 1px solid var(–lavender-pink);
+}
+
+.feature-dot {
+width: 10px; height: 10px;
+border-radius: 50%;
+background: var(–hot-pink);
+margin-top: 6px;
+flex-shrink: 0;
+}
+
+.feature-text strong { display: block; font-size: 15px; color: var(–dark); margin-bottom: 3px; }
+.feature-text span { font-size: 13px; color: #7a3a50; line-height: 1.6; }
+
+/* RANKINGS */
+.badge-row {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-top: 20px;
+}
+
+.badge {
+padding: 10px 20px;
+border-radius: 50px;
+font-weight: 700;
+font-size: 14px;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+.badge.bronze { background: #ffe0b2; color: #bf360c; }
+.badge.silver { background: #eceff1; color: #37474f; }
+.badge.gold { background: #fff8e1; color: #f57f17; border: 1px solid var(–gold); }
+.badge.diamond { background: linear-gradient(135deg, #e3f2fd, #f3e5f5); color: #4a148c; }
+.badge.master { background: linear-gradient(135deg, var(–hot-pink), var(–deep-rose)); color: white; }
+
+/* TIPS */
+.tips-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 16px;
+}
+
+.tip-card {
+background: white;
+border-radius: 20px;
+padding: 22px 24px;
+border-left: 4px solid var(–hot-pink);
+box-shadow: 0 4px 20px rgba(255,45,120,0.07);
+}
+
+.tip-number {
+font-family: ‘Dancing Script’, cursive;
+font-size: 32px;
+color: var(–blush);
+line-height: 1;
+margin-bottom: 8px;
+}
+
+.tip-title { font-weight: 700; font-size: 15px; color: var(–dark); margin-bottom: 6px; }
+.tip-text { font-size: 13px; color: #7a3a50; line-height: 1.7; }
+
+/* LAST SLIDE */
+.slide-last {
+background: linear-gradient(160deg, #1a0a10 0%, #3d0a1e 50%, #c2185b 100%);
+color: white;
+text-align: center;
+align-items: center;
+}
+
+.last-title {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(44px, 7vw, 76px);
+font-weight: 900;
+color: white;
+line-height: 1.1;
+margin-bottom: 20px;
+}
+
+.last-title span { color: var(–blush); }
+
+.last-sub {
+font-size: 18px;
+color: rgba(255,255,255,0.75);
+margin-bottom: 40px;
+line-height: 1.7;
+max-width: 580px;
+margin-left: auto;
+margin-right: auto;
+}
+
+.rules-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 16px;
+margin-bottom: 40px;
+}
+
+.rule-card {
+background: rgba(255,255,255,0.08);
+border: 1px solid rgba(255,255,255,0.15);
+border-radius: 20px;
+padding: 24px 20px;
+text-align: center;
+}
+
+.rule-emoji { font-size: 36px; margin-bottom: 12px; display: block; }
+.rule-title { font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+.rule-text { font-size: 13px; opacity: 0.7; line-height: 1.6; }
+
+/* NAV BUTTONS */
+.nav-buttons {
+position: fixed;
+bottom: 36px;
+left: 50%;
+transform: translateX(-50%);
+display: flex;
+gap: 12px;
+z-index: 100;
+}
+
+.nav-btn {
+background: white;
+border: 2px solid var(–lavender-pink);
+color: var(–hot-pink);
+padding: 14px 32px;
+border-radius: 50px;
+font-size: 15px;
+font-weight: 600;
+cursor: pointer;
+transition: all 0.3s;
+font-family: ‘DM Sans’, sans-serif;
+box-shadow: 0 4px 20px rgba(255,45,120,0.12);
+}
+
+.nav-btn:hover {
+background: var(–hot-pink);
+color: white;
+border-color: var(–hot-pink);
+transform: translateY(-2px);
+box-shadow: 0 8px 30px rgba(255,45,120,0.3);
+}
+
+.nav-btn.primary {
+background: var(–hot-pink);
+color: white;
+border-color: var(–hot-pink);
+}
+
+.nav-btn.primary:hover {
+background: var(–deep-rose);
+border-color: var(–deep-rose);
+}
+
+/* PROGRESS BAR */
+.progress-bar {
+position: fixed;
+top: 0; left: 0;
+height: 3px;
+background: linear-gradient(to right, var(–hot-pink), var(–rose));
+transition: width 0.4s ease;
+z-index: 200;
+}
+
+/* PINK DIVIDER */
+.divider {
+width: 60px;
+height: 3px;
+background: linear-gradient(to right, var(–hot-pink), var(–blush));
+border-radius: 2px;
+margin: 16px 0 32px;
+}
+
+/* FORMULA */
+.formula-box {
+background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+border: 2px dashed var(–rose);
+border-radius: 20px;
+padding: 24px 32px;
+text-align: center;
+margin: 20px 0;
+}
+
+.formula-text {
+font-family: ‘Playfair Display’, serif;
+font-size: 22px;
+color: var(–dark);
+font-style: italic;
+}
+
+.formula-text span { color: var(–hot-pink); font-weight: 700; }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+.slide { padding: 90px 24px 100px; }
+.card-grid { grid-template-columns: 1fr; }
+.archetype-grid { grid-template-columns: 1fr; }
+.currency-row { grid-template-columns: 1fr; }
+.feature-list { grid-template-columns: 1fr; }
+.tips-grid { grid-template-columns: 1fr; }
+.rules-grid { grid-template-columns: 1fr; }
+.nav { padding: 14px 20px; }
+.nav-dots { display: none; }
+}
+</style>
+
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- NAV -->
+
+<nav class="nav">
+  <div class="nav-logo">Pets 💕</div>
+  <div class="nav-dots" id="navDots"></div>
+  <div class="page-counter" id="pageCounter">1 / 10</div>
+</nav>
+
+<!-- SLIDES -->
+
+<div class="slides-container" id="slides">
+
+  <!-- SLIDE 1: COVER -->
+
+  <div class="slide slide-1 active">
+    <div class="bg-hearts">
+      <span class="bg-heart" style="top:10%;left:5%;animation-delay:0s">💗</span>
+      <span class="bg-heart" style="top:60%;right:8%;animation-delay:2s;font-size:80px">💝</span>
+      <span class="bg-heart" style="bottom:20%;left:15%;animation-delay:1s;font-size:90px">💖</span>
+    </div>
+    <div class="content">
+      <div class="cover-badge">✨ Bae4U · Pets Game Guide</div>
+      <div class="cover-title">Buy. Sell.<br>Fall in Love.</div>
+      <div class="cover-sub">The complete beginner's guide to the Pets game — where real people become your most prized collection 💕</div>
+      <div class="cover-hearts-row">💗 💖 💘 💝 💞</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: WHAT IS PETS -->
+
+  <div class="slide">
+    <div class="bg-hearts">
+      <span class="bg-heart" style="top:20%;right:5%;font-size:100px;opacity:0.05">🐾</span>
+    </div>
+    <div class="content">
+      <div class="slide-number">Page 01 · The Big Idea</div>
+      <h1 class="slide-title">So what exactly <span>is Pets?</span></h1>
+      <div class="divider"></div>
+      <div class="highlight-box">
+        <h3>💡 One Line Mein</h3>
+        <p>Pets is a social trading game inside Bae4U where <strong>real users are the players AND the prizes.</strong> You buy other members as "Pets," collect them like a fantasy team, watch their value grow — and earn real in-game rewards. No animals. Pure vibes.</p>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <span class="card-icon">🏏</span>
+          <div class="card-title">Like an IPL Auction</div>
+          <div class="card-text">Every user on Bae4U has a price tag. You use in-game currency to bid on and "own" them — just like a fantasy cricket team, but with people you actually like.</div>
+        </div>
+        <div class="card">
+          <span class="card-icon">📈</span>
+          <div class="card-title">Like a Stock Market</div>
+          <div class="card-text">Every time someone buys you, your value goes up 10%. Popular people become expensive. Rare finds become goldmines. Smart moves make you rich.</div>
+        </div>
+        <div class="card">
+          <span class="card-icon">💌</span>
+          <div class="card-title">But Make it Romantic</div>
+          <div class="card-text">It's all wrapped in Bae4U's flirty, fun social vibe. Owning someone is a compliment. Being bought feels good. It's competitive AND cute.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: HOW YOU START -->
+
+  <div class="slide">
+    <div class="content">
+      <div class="slide-number">Page 02 · Getting Started</div>
+      <h1 class="slide-title">Your first <span>5 minutes</span></h1>
+      <div class="divider"></div>
+      <div class="slide-subtitle">From zero to your first Pet — here's exactly what happens when you walk in 👇</div>
+      <div class="flow-steps">
+        <div class="flow-step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <div class="step-emoji">🚪</div>
+            <div class="step-title">You join Bae4U</div>
+            <div class="step-desc">The moment you create your account, you're automatically assigned a starting value. You are now a tradeable Pet, even before you do anything.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <div class="step-emoji">🔔</div>
+            <div class="step-title">You get a notification: "Someone bought you!"</div>
+            <div class="step-desc">Before you've even explored the app, another player has added you to their collection. Your value just went up 10% — and you earned your first profit automatically.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <div class="step-emoji">🐾</div>
+            <div class="step-title">You open the Pets section</div>
+            <div class="step-desc">Curiosity kicks in. You go check who owns you, see your value, and discover the Pets Cash you've already earned. The game has started — you just didn't know it.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <div class="step-emoji">💸</div>
+            <div class="step-title">You make your first purchase</div>
+            <div class="step-desc">You browse other users, find someone interesting, and buy them with your Pets Cash. They're now yours. Your Assets just grew.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <div class="step-emoji">🏆</div>
+            <div class="step-title">You check the Rankings</div>
+            <div class="step-desc">You see the leaderboard, spot exactly how many Assets you need to get your first badge. Now you have a goal. Now you're hooked. 😄</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: CURRENCY -->
+
+  <div class="slide">
+    <div class="content">
+      <div class="slide-number">Page 03 · The Money</div>
+      <h1 class="slide-title">Two currencies, <span>one game</span></h1>
+      <div class="divider"></div>
+      <div class="slide-subtitle">Think of it like Free Fire coins vs. diamonds — one you grind, one you buy.</div>
+      <div class="currency-row">
+        <div class="currency-card">
+          <span class="currency-icon">🪙</span>
+          <div class="currency-name">Pets Cash</div>
+          <div class="currency-desc">The main in-game currency. You earn this by playing — logging in, selling pets, getting bought. <strong>Completely free.</strong></div>
+        </div>
+        <div class="vs-badge">VS</div>
+        <div class="currency-card premium">
+          <span class="currency-icon">⭐</span>
+          <div class="currency-name">Bae4U Gold</div>
+          <div class="currency-desc">The premium currency. Buy with real money, convert to Pets Cash to accelerate your game. <strong>Optional but powerful.</strong></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:0">
+        <div class="card-title">💡 Key thing to understand</div>
+        <div class="card-text">You can play 100% for free with Pets Cash. Gold just lets you move faster — buy expensive Pets sooner, climb rankings faster. Think of Gold as a speed boost, not a requirement.</div>
+      </div>
+
+```
+  <div class="formula-box" style="margin-top:20px">
+    <div class="formula-text">Your <span>Assets</span> = Pets Cash + Value of all your Pets combined</div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- SLIDE 5: HOW TO EARN -->
+
+  <div class="slide">
+    <div class="content">
+      <div class="slide-number">Page 04 · Earning</div>
+      <h1 class="slide-title">6 ways to <span>earn Pets Cash</span></h1>
+      <div class="divider"></div>
+      <div class="slide-subtitle">You don't have to spend a rupee. Here's every way the game rewards you 👇</div>
+      <div class="earn-list">
+        <div class="earn-item">
+          <div class="earn-icon-wrap">⏰</div>
+          <div class="earn-text">
+            <strong>Login every 4 hours</strong>
+            <span>Every 4 hours you log in, you get a free Pets Cash bonus. Set a reminder — this alone builds your cash over time.</span>
+          </div>
+        </div>
+        <div class="earn-item">
+          <div class="earn-icon-wrap">🛒</div>
+          <div class="earn-text">
+            <strong>First 5 daily purchases</strong>
+            <span>Your first five buys of the day come with a bonus. Make it a morning habit — browse, buy 5, collect your reward.</span>
+          </div>
+        </div>
+        <div class="earn-item">
+          <div class="earn-icon-wrap">😍</div>
+          <div class="earn-text">
+            <strong>Someone buys YOU</strong>
+            <span>When another player purchases you as their Pet, you automatically earn a profit. Passive income — you don't have to do anything.</span>
+          </div>
+        </div>
+        <div class="earn-item">
+          <div class="earn-icon-wrap">💰</div>
+          <div class="earn-text">
+            <strong>Someone buys one of YOUR pets</strong>
+            <span>If you own a pet and someone else buys them away from you, you get 50% of the profit. Your portfolio earns for you.</span>
+          </div>
+        </div>
+        <div class="earn-item">
+          <div class="earn-icon-wrap">🆕</div>
+          <div class="earn-text">
+            <strong>Be the first to own a new user</strong>
+            <span>Fresh users have low starting prices. Buy them first and you get a bonus. Early bird advantage — just like getting in before an IPO.</span>
+          </div>
+        </div>
+        <div class="earn-item">
+          <div class="earn-icon-wrap">🎁</div>
+          <div class="earn-text">
+            <strong>Receive gifted Pets Cash</strong>
+            <span>Ranked players can gift you Pets Cash. Be active, be visible, and generous players might boost your wallet.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: THE VALUE SYSTEM -->
+
+  <div class="slide">
+    <div class="content">
+      <div class="slide-number">Page 05 · Value & Profit</div>
+      <h1 class="slide-title">How <span>value & profit</span> works</h1>
+      <div class="divider"></div>
+      <div class="slide-subtitle">This is the heart of the game — understand this and everything clicks.</div>
+
+```
+  <div class="highlight-box" style="margin-bottom:20px">
+    <h3>📈 The 10% Rule</h3>
+    <p>Every single time someone buys you, your personal value increases by <strong>10%.</strong> The more desirable you are, the more expensive you become — automatically.</p>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <span class="card-icon">🔄</span>
+      <div class="card-title">When you get bought</div>
+      <div class="card-text">Your value goes up 10%. You earn 50% of the transaction profit. The previous owner earns the other 50%. Everyone wins when value rises.</div>
+    </div>
+    <div class="card">
+      <span class="card-icon">🧮</span>
+      <div class="card-title">Simple example</div>
+      <div class="card-text">You're worth ₹1,000. Someone buys you for ₹1,000. Your new value: ₹1,100. You and your previous owner each get ₹50 profit split. Next buy: ₹1,210.</div>
+    </div>
+  </div>
+
+  <div class="formula-box">
+    <div class="formula-text"><span>Profit</span> = split 50/50 between you (the pet) and the previous owner</div>
+  </div>
+
+  <div class="card" style="margin-top:0">
+    <div class="card-title">🔒 The Lock Feature</div>
+    <div class="card-text">Found a gem of a Pet? Lock them so nobody can steal them from your collection. The lock expires after a set time — use it wisely on your most valuable Pets.</div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- SLIDE 7: RANKINGS & BADGES -->
+
+  <div class="slide">
+    <div class="content">
+      <div class="slide-number">Page 06 · Rankings</div>
+      <h1 class="slide-title">Climb the <span>leaderboard</span></h1>
+      <div class="divider"></div>
+      <div class="slide-subtitle">Two ways to rank — and weekly resets mean everyone gets a fresh shot at glory 🏆</div>
+
+```
+  <div class="card-grid" style="margin-bottom:24px">
+    <div class="card">
+      <span class="card-icon">💼</span>
+      <div class="card-title">Assets Ranking</div>
+      <div class="card-text">Your total net worth — Pets Cash in hand + the combined value of every pet you own. Build a big portfolio of high-value pets to dominate this list.</div>
+    </div>
+    <div class="card">
+      <span class="card-icon">💎</span>
+      <div class="card-title">Value Ranking</div>
+      <div class="card-text">Your personal value — how expensive YOU are to buy. Get bought frequently and your value climbs. This ranking is about being desirable, not just wealthy.</div>
+    </div>
+    <div class="card">
+      <span class="card-icon">🌍</span>
+      <div class="card-title">Country Ranking</div>
+      <div class="card-text">Compete within India (or wherever you're from). Smaller pond, easier to become the top pet in your country. Great starting goal for new players.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🎖️ Weekly & Monthly Badges — Earn these</div>
+    <div class="badge-row">
+      <div class="badge bronze">🥉 Bronze</div>
+      <div class="badge silver">🥈 Silver</div>
+      <div class="badge gold">🥇 Gold</div>
+      <div class="badge diamond">💎 Diamond</div>
+      <div class="badge master">👑 Master</div>
+    </div>
+    <div class="card-text" style="margin-top:16px">Rankings reset every week and every month — so even if you're new, you're always one reset away from a fresh climb. Keep grinding.</div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- SLIDE 8: FEATURES -->
+
+  <div class="slide">
+    <div class="content">
+      <div class="slide-number">Page 07 · Features</div>
+      <h1 class="slide-title">Every feature <span>explained</span></h1>
+      <div class="divider"></div>
+      <div class="feature-list">
+        <div class="feature-item">
+          <div class="feature-dot"></div>
+          <div class="feature-text">
+            <strong>💛 Wish List (500 limit)</strong>
+            <span>Save Pets you want but can't afford yet. Like a Flipkart wishlist — come back when your cash is ready. Others can wish you with no limit.</span>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-dot"></div>
+          <div class="feature-text">
+            <strong>🔁 Buy Again</strong>
+            <span>Already own someone? If you're both ranked, you can buy them again — paying only the difference. Keeps your favourite Pets valuable.</span>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-dot"></div>
+          <div class="feature-text">
+            <strong>🎁 Gift Pets Cash</strong>
+            <span>Ranked players can gift Pets Cash to their Pets — up to 10 transactions per day. Boosts their value and builds loyalty.</span>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-dot"></div>
+          <div class="feature-text">
+            <strong>👻 Ghost Pets</strong>
+            <span>If a user deactivates, they become a Ghost Pet. Still in your collection, still affect your Assets — just non-interactive. Like a retired legend on your team.</span>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-dot"></div>
+          <div class="feature-text">
+            <strong>🔒 Lock a Pet</strong>
+            <span>Lock any Pet you own so nobody can steal them. Locks expire — use strategically on your highest-value or most-wanted pets.</span>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-dot"></div>
+          <div class="feature-text">
+            <strong>🏆 400 Pet Limit</strong>
+            <span>You can own up to 400 Pets at once. Build your empire carefully — quality over quantity, or go full collector mode. Your choice.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 9: PLAYER TYPES -->
+
+  <div class="slide">
+    <div class="content">
+      <div class="slide-number">Page 08 · Who Are You?</div>
+      <h1 class="slide-title">3 types of <span>players</span></h1>
+      <div class="divider"></div>
+      <div class="slide-subtitle">Which one are you? (Hint: you can be all three at once 😄)</div>
+      <div class="archetype-grid">
+        <div class="archetype-card collector">
+          <span class="archetype-emoji">🎴</span>
+          <div class="archetype-name" style="color:var(--dark)">The Collector</div>
+          <div class="archetype-desc" style="color:var(--text)">You want 400 pets. You browse, hunt undervalued users, build a massive portfolio. Your Assets are your pride. You play the long game.</div>
+        </div>
+        <div class="archetype-card competitor">
+          <span class="archetype-emoji">🏆</span>
+          <div class="archetype-name">The Competitor</div>
+          <div class="archetype-desc">Rankings are everything. You check standings daily. Weekly badge resets are your Olympics. You may buy Gold when the leaderboard is on the line.</div>
+        </div>
+        <div class="archetype-card casual">
+          <span class="archetype-emoji">💕</span>
+          <div class="archetype-name" style="color:var(--dark)">The Casual</div>
+          <div class="archetype-desc" style="color:var(--text)">You're here for the vibe. Being bought feels nice. You log in when you feel like it, earn passively, and enjoy the social buzz.</div>
+        </div>
+      </div>
+      <div class="highlight-box" style="margin-top:24px">
+        <h3>🎯 Pro tip</h3>
+        <p>Start as a Casual, become a Collector as you learn the market, then go full Competitor once you understand the ranking system. Most top players follow this exact arc.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 10: BEGINNER TIPS + FINAL -->
+
+  <div class="slide slide-last">
+    <div class="bg-hearts">
+      <span class="bg-heart" style="top:10%;left:5%;opacity:0.08;color:white">💗</span>
+      <span class="bg-heart" style="bottom:20%;right:5%;opacity:0.06;color:white;font-size:80px">💝</span>
+    </div>
+    <div class="content" style="text-align:left">
+      <div class="slide-number" style="color:var(--blush)">Page 09 · Strategy</div>
+      <h1 class="last-title">Beginner's <span>cheat sheet</span></h1>
+      <div class="divider"></div>
+      <div class="tips-grid" style="margin-bottom:28px">
+        <div class="tip-card">
+          <div class="tip-number">01</div>
+          <div class="tip-title">Buy low-value active users first</div>
+          <div class="tip-text">New and active users have low prices. Buy them early, watch their value grow as they get popular. You earn profit when someone buys them from you.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-number">02</div>
+          <div class="tip-title">Never miss your 4-hour login</div>
+          <div class="tip-text">Free Pets Cash every 4 hours adds up massively over weeks. Set a phone reminder. This alone separates serious players from casuals.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-number">03</div>
+          <div class="tip-title">Always make your first 5 daily buys</div>
+          <div class="tip-text">Daily purchase bonuses are easy wins. Don't overthink — just buy 5 affordable Pets every morning and collect the bonus cash.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-number">04</div>
+          <div class="tip-title">Keep cash above the ranking threshold</div>
+          <div class="tip-text">Going below the minimum cash requirement drops you from rankings. Always keep a safety buffer — don't spend every last coin on one pet.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-number">05</div>
+          <div class="tip-title">Use your Wish List as a target list</div>
+          <div class="tip-text">See an expensive Pet you can't afford? Wish List them immediately. Once you've saved enough, they're one tap away. No scrambling to remember.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-number">06</div>
+          <div class="tip-title">Don't spend everything on one pet</div>
+          <div class="tip-text">A diversified portfolio beats one expensive bet. Spread across 10-20 mid-value active users early on. More bets = more chances of profit.</div>
+        </div>
+      </div>
+      <div class="rule-card" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:24px;padding:28px;text-align:center">
+        <div style="font-family:'Dancing Script',cursive;font-size:36px;color:var(--blush);margin-bottom:8px">Now go play 💕</div>
+        <div style="color:rgba(255,255,255,0.75);font-size:15px;line-height:1.7">Open Bae4U → Tap Pets → Check who already owns you → Make your first buy.<br>The game has already started without you. Don't keep it waiting. 😘</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- NAV BUTTONS -->
+
+<div class="nav-buttons">
+  <button class="nav-btn" id="prevBtn" onclick="changePage(-1)">← Back</button>
+  <button class="nav-btn primary" id="nextBtn" onclick="changePage(1)">Next →</button>
+</div>
+
+<script>
+  let current = 0;
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  const counter = document.getElementById('pageCounter');
+  const progressBar = document.getElementById('progressBar');
+  const dotsContainer = document.getElementById('navDots');
+
+  // Build dots
+  for (let i = 0; i < total; i++) {
+    const dot = document.createElement('button');
+    dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', 'Page ' + (i+1));
+    dot.onclick = () => goTo(i);
+    dotsContainer.appendChild(dot);
+  }
+
+  function goTo(n) {
+    slides[current].classList.remove('active');
+    current = Math.max(0, Math.min(n, total - 1));
+    slides[current].classList.add('active');
+    updateUI();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function changePage(dir) { goTo(current + dir); }
+
+  function updateUI() {
+    counter.textContent = (current + 1) + ' / ' + total;
+    progressBar.style.width = ((current + 1) / total * 100) + '%';
+    document.querySelectorAll('.nav-dot').forEach((d, i) => {
+      d.className = 'nav-dot' + (i === current ? ' active' : '');
+    });
+    document.getElementById('prevBtn').style.opacity = current === 0 ? '0.3' : '1';
+    document.getElementById('nextBtn').textContent = current === total - 1 ? '🎉 Start Playing' : 'Next →';
+  }
+
+  // Keyboard nav
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') changePage(1);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') changePage(-1);
+  });
+
+  // Touch/swipe
+  let touchX = 0;
+  document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; });
+  document.addEventListener('touchend', e => {
+    const diff = touchX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) changePage(diff > 0 ? 1 : -1);
+  });
+
+  updateUI();
+</script>
+
+</body>
+</html>
